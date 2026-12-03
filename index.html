@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13141c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="보카 시험">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>하윤 보카 시험</title>
+<style>
+:root{
+  --bg:#f5f6fa;--card:#fff;--ink:#1c1f2a;--sub:#6b7085;--line:#e3e5ee;
+  --accent:#232a3b;--on-accent:#fff;--accent-soft:#e6e9f1;--accent-text:#232a3b;
+  --good:#1f8a5b;--on-good:#fff;--good-soft:#e3f4ec;
+  --bad:#c2412d;--on-bad:#fff;--bad-soft:#fbe9e5;--gold:#ffc43d;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#13141c;--card:#1d1f2b;--ink:#eceef6;--sub:#9a9fb5;--line:#2c2f3f;
+  --accent:#e4e7f2;--on-accent:#171923;--accent-soft:#2a2d3d;--accent-text:#e4e7f2;
+  --good:#4cc38a;--on-good:#0d1d15;--good-soft:#1b3127;
+  --bad:#f07a66;--on-bad:#260f0b;--bad-soft:#3a201c;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font-family:inherit;touch-action:manipulation;color:inherit}
+#app{max-width:560px;margin:0 auto;padding:16px 16px 96px;min-height:100vh}
+h1{font-size:22px;margin:8px 0 4px}
+h2{font-size:17px;margin:24px 0 10px}
+.sub{color:var(--sub);font-size:14px}
+.small{font-size:13px;color:var(--sub);line-height:1.5}
+.center{text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1;min-width:0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;
+  background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:var(--accent-soft);color:var(--accent-text)}
+.btn.good{background:var(--good);color:var(--on-good)}
+.btn.bad{background:var(--bad);color:var(--on-bad)}
+.btn:disabled{opacity:.4}
+.link{border:0;background:none;color:var(--sub);font-size:14px;padding:8px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.link.block{display:block;margin:10px auto 0}
+.okc{color:var(--good)} .noc{color:var(--bad)}
+.tag{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);white-space:nowrap}
+.tag.r{background:var(--bad-soft);color:var(--bad)}
+
+/* 시험 만들기 */
+.seg{display:flex;background:var(--accent-soft);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:11px 4px;font-size:15px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg button:disabled{opacity:.45}
+.parthead{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px}
+.parthead:first-child{margin-top:0}
+.daygrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.dcell{border:1px solid var(--line);background:var(--bg);border-radius:10px;height:44px;font-size:16px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
+.dcell.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.selsum{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;cursor:pointer}
+.opt b{display:block;font-size:16px}
+.opt span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.opt.on{border-color:var(--accent)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
+.toggle input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.startbar{position:sticky;bottom:calc(56px + env(safe-area-inset-bottom));margin:20px -16px 0;padding:14px 16px 10px;
+  background:linear-gradient(to bottom,transparent,var(--bg) 14px)}
+
+/* 시험 화면 */
+.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.back{border:0;background:none;color:var(--sub);font-size:16px;padding:8px 0;cursor:pointer}
+.progress-txt{margin-left:auto;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.progress-txt b{color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.word{font-size:36px;font-weight:800;letter-spacing:.3px;word-break:break-word}
+.word.sm{font-size:28px}
+.qlabel{font-size:13px;color:var(--sub);margin-bottom:6px}
+.meanings{font-size:17px;line-height:1.6}
+.meanings>*{display:block;margin:2px 0}
+.meanings.big{font-size:20px;font-weight:600}
+.ansbox{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.anslabel{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.ex{margin-top:12px;font-size:15px;line-height:1.5;color:var(--sub)}
+.ex mark{background:none;color:var(--ink);font-weight:700}
+.ex .ko{margin-top:3px;font-size:14px}
+.speak{border:0;background:var(--accent-soft);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none}
+.answer-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.answer-row .btn{padding:20px 16px;font-size:19px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);
+  padding:2px 16px calc(14px + env(safe-area-inset-bottom))}
+.dockin{max-width:528px;margin:0 auto}
+.dock .answer-row{margin-top:0}
+.dock .link.block{margin-top:0}
+.dockpad{height:48px}
+.choices{display:grid;gap:10px;margin:12px 0}
+.choice{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;
+  padding:14px;font-size:16px;line-height:1.5;cursor:pointer;min-height:56px}
+.choice>span{display:block}
+.choice .cen{font-size:20px;font-weight:700}
+.choice.right{border-color:var(--good);background:var(--good-soft)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.choice:disabled{cursor:default;color:var(--ink)}
+input.spell{width:100%;font-size:24px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  text-align:center;font-family:inherit;margin-top:16px}
+input.spell:focus{outline:none;border-color:var(--accent)}
+.result{margin-top:12px;font-weight:700;font-size:17px}
+.result.ok{color:var(--good)} .result.no{color:var(--bad)}
+
+/* 결과·기록 */
+.score{font-size:72px;font-weight:800;line-height:1.1;margin-top:10px;font-variant-numeric:tabular-nums}
+.score small{font-size:24px;font-weight:700;margin-left:2px}
+.scoreline{font-size:16px;margin:4px 0 6px}
+.wl .w{padding:12px 2px;border-bottom:1px solid var(--line)}
+.wl .w:first-child{padding-top:2px}
+.wl .w:last-child{border-bottom:0;padding-bottom:2px}
+.wl .en{font-weight:700;font-size:17px}
+.wl .ko{font-size:14px;color:var(--sub);margin-top:2px;line-height:1.5}
+.wl .speak{width:36px;height:36px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--sub)}
+.tlist>*{padding:12px 2px;border-bottom:1px solid var(--line)}
+.tlist>*:first-child{padding-top:2px}
+.tlist>*:last-child{border-bottom:0;padding-bottom:2px}
+.tlist summary{list-style:none;cursor:pointer}
+.tlist summary::-webkit-details-marker{display:none}
+.tscore{text-align:right;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.tscore small{display:block;font-size:12px;font-weight:600;color:var(--sub)}
+.twrong{margin-top:8px;font-size:14px;line-height:1.7;color:var(--sub)}
+.twrong b{color:var(--ink)}
+
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;height:calc(56px + env(safe-area-inset-bottom));
+  padding:6px 0 env(safe-area-inset-bottom);z-index:5}
+.nav button{border:0;background:none;color:var(--sub);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:0 28px;cursor:pointer}
+.nav button.on{color:var(--ink);font-weight:700}
+.nav svg{width:24px;height:24px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="nav" id="nav">
+  <button data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM9 5H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 14l2 2 4-4"/></svg>시험</button>
+  <button data-go="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>기록</button>
+</nav>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
